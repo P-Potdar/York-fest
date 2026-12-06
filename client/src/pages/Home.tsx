@@ -7,7 +7,6 @@ import {
   Bell,
   Camera,
   Check,
-  ChevronRight,
   Gift,
   Heart,
   Menu,
@@ -136,11 +135,11 @@ function Header() {
   );
 }
 
-function EventCard({ event, index, open, onToggle, motionProps }: { event: (typeof events)[number]; index: number; open: boolean; onToggle: () => void; motionProps: object }) {
+function EventCard({ event, index, motionProps }: { event: (typeof events)[number]; index: number; motionProps: object }) {
   const Icon = eventIcon[event.icon];
   const day = String(Number(event.date.split(" ")[0])).padStart(2, "0");
   return (
-    <motion.article className={`event-card${open ? " is-open" : ""}`} {...motionProps} onClick={onToggle} data-bell>
+    <motion.article className="event-card" {...motionProps}>
       <span className="event-bell" aria-hidden="true"><Bell size={22} /></span>
       <div className="event-top">
         <div className="event-date"><strong>{day}</strong><span>Dec · {event.day.slice(0, 3)}</span></div>
@@ -149,12 +148,6 @@ function EventCard({ event, index, open, onToggle, motionProps }: { event: (type
       <h3>{event.title}</h3>
       <p className="event-subtitle">{event.subtitle}</p>
       <p className="event-description">{event.description}</p>
-      <div className="event-more" hidden={!open}>
-        <div><span>Organised by</span><strong>{event.organizer}</strong></div>
-      </div>
-      <button className="event-toggle" type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} details for ${event.title}`} onClick={(e) => { e.stopPropagation(); onToggle(); }}>
-        {open ? "Hide details" : "Details"} <ChevronRight size={15} aria-hidden="true" />
-      </button>
       <span className="event-index" aria-hidden="true">0{index + 1}</span>
     </motion.article>
   );
@@ -209,7 +202,6 @@ export default function Home() {
   const { reducedMotion: reduceMotion } = useChristmasExperience();
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [lit, setLit] = useState(false);
-  const [openEvent, setOpenEvent] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Christmas Week 2026 | University of York Mumbai Campus";
@@ -299,7 +291,7 @@ export default function Home() {
             </div>
             <div className="event-list">
               {events.map((event, index) => (
-                <EventCard key={event.id} event={event} index={index} open={openEvent === event.id} onToggle={() => setOpenEvent((c) => (c === event.id ? null : event.id))}
+                <EventCard key={event.id} event={event} index={index}
                   motionProps={{ initial: motionInitial, whileInView: motionReveal, viewport: { once: true, amount: 0.15 }, transition: { ...motionTransition, delay: reduceMotion ? 0 : Math.min(index * 0.05, 0.2) } }} />
               ))}
             </div>
