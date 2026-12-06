@@ -21,7 +21,7 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { ExperienceControls } from "@/components/ExperienceControls";
 import FestiveSnow from "@/components/FestiveSnow";
 import SantaFlight from "@/components/SantaFlight";
@@ -38,6 +38,8 @@ import {
 } from "@/data/christmasWeek";
 
 type GalleryItem = (typeof galleryPlaceholders)[number];
+
+const ThreeChristmasScene = lazy(() => import("@/components/ThreeChristmasScene"));
 
 const navItems = [
   { href: "#about", label: "The week" },
@@ -261,7 +263,7 @@ export default function Home() {
             </motion.div>
             <motion.div className="hero-tree" initial={motionInitial} animate={motionReveal} transition={{ ...motionTransition, delay: reduceMotion ? 0 : 0.15 }}>
               <button type="button" className={`tree-button${lit ? " is-lit" : ""}`} aria-pressed={lit} aria-label={lit ? "Dim the tree lights" : "Light up the tree"} onClick={() => setLit((v) => !v)} data-bell>
-                <ChristmasTree />
+                {reduceMotion ? <ChristmasTree /> : <Suspense fallback={<ChristmasTree />}><ThreeChristmasScene lit={lit} reducedMotion={reduceMotion} /></Suspense>}
               </button>
               <span className="tree-hint" aria-hidden="true">Tap the tree</span>
             </motion.div>
