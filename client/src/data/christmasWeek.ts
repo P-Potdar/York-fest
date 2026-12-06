@@ -9,7 +9,7 @@ export const campusIdentity = {
   supportingLine:
     "Celebrate the season of joy, togetherness, creativity and unforgettable campus memories.",
   aboutLine:
-    "Across five festive days, enjoy campus traditions, playful activities and a week-long act of giving. Event times and venues will be shared once confirmed.",
+    "Across five festive days, enjoy campus traditions, playful activities and a week-long act of giving.",
 };
 
 export type EventEntry = {
@@ -20,8 +20,6 @@ export type EventEntry = {
   subtitle: string;
   organizer: string;
   description: string;
-  time: string;
-  location: string;
   icon: "tree" | "hunt" | "sparkles" | "gift" | "heart";
 };
 
@@ -36,8 +34,6 @@ export const events: EventEntry[] = [
     organizer: "Student Council / CASO",
     description:
       "Join the campus tree decoration and help bring a festive feeling to the week.",
-    time: "To be confirmed",
-    location: "To be confirmed",
     icon: "tree",
   },
   {
@@ -49,8 +45,6 @@ export const events: EventEntry[] = [
     organizer: "Innovation Circuit Sports Club",
     description:
       "Follow the clues in a campus treasure hunt as part of the week’s recreational activities.",
-    time: "To be confirmed",
-    location: "To be confirmed",
     icon: "hunt",
   },
   {
@@ -62,8 +56,6 @@ export const events: EventEntry[] = [
     organizer: "Kala Katha Entrepreneurship Club",
     description:
       "Enjoy a day of Kala Katha and entrepreneurship activities led by the Kala Katha Entrepreneurship Club.",
-    time: "To be confirmed",
-    location: "To be confirmed",
     icon: "sparkles",
   },
   {
@@ -75,8 +67,6 @@ export const events: EventEntry[] = [
     organizer: "Interaction Circuit Commons",
     description:
       "Share a thoughtful gift and a personal message for a little end-of-term cheer.",
-    time: "To be confirmed",
-    location: "To be confirmed",
     icon: "gift",
   },
   {
@@ -88,8 +78,6 @@ export const events: EventEntry[] = [
     organizer: "HOPE",
     description:
       "The HOPE donation drive continues throughout Christmas Week and culminates in an orphanage visit.",
-    time: "To be confirmed",
-    location: "To be confirmed",
     icon: "heart",
   },
 ];

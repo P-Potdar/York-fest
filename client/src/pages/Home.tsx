@@ -8,10 +8,8 @@ import {
   Camera,
   Check,
   ChevronRight,
-  Clock3,
   Gift,
   Heart,
-  MapPin,
   Menu,
   Music2,
   Search,
@@ -153,8 +151,6 @@ function EventCard({ event, index, open, onToggle, motionProps }: { event: (type
       <p className="event-description">{event.description}</p>
       <div className="event-more" hidden={!open}>
         <div><span>Organised by</span><strong>{event.organizer}</strong></div>
-        <div><Clock3 size={14} aria-hidden="true" /><span>{event.time}</span></div>
-        <div><MapPin size={14} aria-hidden="true" /><span>{event.location}</span></div>
       </div>
       <button className="event-toggle" type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} details for ${event.title}`} onClick={(e) => { e.stopPropagation(); onToggle(); }}>
         {open ? "Hide details" : "Details"} <ChevronRight size={15} aria-hidden="true" />
@@ -299,7 +295,7 @@ export default function Home() {
                 <span className="section-label"><span className="label-sparkle"><CalendarDays size={14} /></span> The celebration, day by day</span>
                 <h2>Five days.<br /><em>So many ways to join.</em></h2>
               </div>
-              <p className="section-aside">From decorations to games and giving, join in your own way. Event times and venues are to be confirmed.</p>
+              <p className="section-aside">From decorations to games and giving, join in your own way across five festive days.</p>
             </div>
             <div className="event-list">
               {events.map((event, index) => (
@@ -363,7 +359,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-top"><div className="footer-message"><span>Christmas Week 2026</span><strong>7–11 December · Mumbai Campus</strong></div><a className="footer-back" href="#top">Back to the top <ArrowUpRight size={15} aria-hidden="true" /></a></div>
-        <div className="shell footer-bottom"><img className="footer-logo" src="/images/york-mumbai-white.png" alt="University of York Mumbai" width="1200" height="640" loading="lazy" decoding="async" /><span>Made for a week of joy, togetherness and giving. Event time and venue details to be confirmed.</span></div>
+        <div className="shell footer-bottom"><img className="footer-logo" src="/images/york-mumbai-white.png" alt="University of York Mumbai" width="1200" height="640" loading="lazy" decoding="async" /><span>Made for a week of joy, togetherness and giving.</span></div>
       </footer>
 
       <div className="maker-credit"><span>Made by Prabhat Potdar from Innovation Circuit.</span><img src="/images/innovation-circuit.jpg" alt="Innovation Circuit" width="784" height="415" loading="lazy" decoding="async" /></div>
