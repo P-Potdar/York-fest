@@ -26,37 +26,37 @@ export type EventEntry = {
 // Public programme details stay editable here; unconfirmed logistics remain explicit.
 export const events: EventEntry[] = [
   {
-    id: "tree-decoration",
+    id: "entrepreneurship",
     day: "Monday",
     date: "7 December 2026",
+    title: "Entrepreneurship Activities",
+    subtitle: "Kala Katha",
+    organizer: "Kala Katha Entrepreneurship Club",
+    description:
+      "Explore entrepreneurship ideas and join a brand quiz hosted by the Entrepreneurship team.",
+    icon: "sparkles",
+  },
+  {
+    id: "sports-activities",
+    day: "Tuesday",
+    date: "8 December 2026",
+    title: "Sports Activities",
+    subtitle: "Treasure Hunt and Recreational Activities",
+    organizer: "Innovation Circuit Sports Club",
+    description:
+      "Join the sports club for active, playful activities and a campus treasure hunt.",
+    icon: "hunt",
+  },
+  {
+    id: "tree-decoration",
+    day: "Wednesday",
+    date: "9 December 2026",
     title: "Christmas Tree Decoration",
     subtitle: "A little festive magic, made together.",
     organizer: "Student Council / CASO",
     description:
       "Join the campus tree decoration and help bring a festive feeling to the week.",
     icon: "tree",
-  },
-  {
-    id: "treasure-hunt",
-    day: "Tuesday",
-    date: "8 December 2026",
-    title: "Treasure Hunt",
-    subtitle: "Recreational Activities",
-    organizer: "Innovation Circuit Sports Club",
-    description:
-      "Follow the clues in a campus treasure hunt as part of the week’s recreational activities.",
-    icon: "hunt",
-  },
-  {
-    id: "kala-katha",
-    day: "Wednesday",
-    date: "9 December 2026",
-    title: "Kala Katha",
-    subtitle: "Entrepreneurship Activities",
-    organizer: "Kala Katha Entrepreneurship Club",
-    description:
-      "Enjoy a day of Kala Katha and entrepreneurship activities led by the Kala Katha Entrepreneurship Club.",
-    icon: "sparkles",
   },
   {
     id: "secret-santa",

@@ -55,7 +55,7 @@ const eventIcon = {
 
 function Countdown() {
   const [now, setNow] = useState(() => Date.now());
-  const start = useMemo(() => new Date("2026-12-06T18:30:00.000Z").getTime(), []);
+  const start = useMemo(() => new Date("2026-12-07T04:00:00.000Z").getTime(), []);
   const end = useMemo(() => new Date("2026-12-11T18:30:00.000Z").getTime(), []);
 
   useEffect(() => {
