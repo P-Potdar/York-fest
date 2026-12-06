@@ -55,7 +55,7 @@ const eventIcon = {
 
 function Countdown() {
   const [now, setNow] = useState(() => Date.now());
-  const start = useMemo(() => new Date("2026-12-07T04:00:00.000Z").getTime(), []);
+  const start = useMemo(() => new Date("2026-12-07T09:30:00+05:30").getTime(), []);
   const end = useMemo(() => new Date("2026-12-11T18:30:00.000Z").getTime(), []);
 
   useEffect(() => {
@@ -75,7 +75,7 @@ function Countdown() {
 
   return (
     <div className="countdown" aria-label={`${status}. ${values[0]} days, ${values[1]} hours, ${values[2]} minutes and ${values[3]} seconds`}>
-      <div className="countdown-heading"><span>{status}</span><span className="countdown-date">7 DEC · MUMBAI</span></div>
+      <div className="countdown-heading"><span>{status}</span><span className="countdown-date">7 DEC · 9:30 AM · MUMBAI</span></div>
       <div className="countdown-units">
         {values.map((value, index) => (
           <div className="countdown-unit" key={labels[index]}>
