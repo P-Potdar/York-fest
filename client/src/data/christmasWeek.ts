@@ -29,12 +29,12 @@ export const events: EventEntry[] = [
     id: "kala-katha-tree-decoration",
     day: "Monday",
     date: "7 December 2026",
-    title: "Kala Katha",
-    subtitle: "Christmas Tree Decoration",
+    title: "Christmas Tree Decoration",
+    subtitle: "Kala Katha — Mistletoe Market",
     organizer: "Kala Katha Entrepreneurship Club / Student Council / CASO",
     description:
-      "Enjoy Kala Katha and help decorate the campus Christmas tree to begin the festive week.",
-    icon: "sparkles",
+      "Kala Katha brings a Mistletoe Market with Clickmas, Mangfu, Candycane Lane and Sleigh the Game.",
+    icon: "tree",
   },
   {
     id: "sports-activities",
