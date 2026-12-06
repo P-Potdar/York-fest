@@ -26,14 +26,14 @@ export type EventEntry = {
 // Public programme details stay editable here; unconfirmed logistics remain explicit.
 export const events: EventEntry[] = [
   {
-    id: "entrepreneurship",
+    id: "kala-katha-tree-decoration",
     day: "Monday",
     date: "7 December 2026",
-    title: "Entrepreneurship Activities",
-    subtitle: "Kala Katha",
-    organizer: "Kala Katha Entrepreneurship Club",
+    title: "Kala Katha",
+    subtitle: "Christmas Tree Decoration",
+    organizer: "Kala Katha Entrepreneurship Club / Student Council / CASO",
     description:
-      "Explore entrepreneurship ideas and join a brand quiz hosted by the Entrepreneurship team.",
+      "Enjoy Kala Katha and help decorate the campus Christmas tree to begin the festive week.",
     icon: "sparkles",
   },
   {
@@ -48,15 +48,15 @@ export const events: EventEntry[] = [
     icon: "hunt",
   },
   {
-    id: "tree-decoration",
+    id: "entrepreneurship-brand-quiz",
     day: "Wednesday",
     date: "9 December 2026",
-    title: "Christmas Tree Decoration",
-    subtitle: "A little festive magic, made together.",
-    organizer: "Student Council / CASO",
+    title: "Entrepreneurship Activities",
+    subtitle: "Brand Quiz",
+    organizer: "Entrepreneurship Club",
     description:
-      "Join the campus tree decoration and help bring a festive feeling to the week.",
-    icon: "tree",
+      "Take part in a brand quiz hosted by the Entrepreneurship Club.",
+    icon: "sparkles",
   },
   {
     id: "secret-santa",
