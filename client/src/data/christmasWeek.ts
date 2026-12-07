@@ -40,11 +40,11 @@ export const events: EventEntry[] = [
     id: "sports-activities",
     day: "Tuesday",
     date: "8 December 2026",
-    title: "Sports Activities",
-    subtitle: "Treasure Hunt and Recreational Activities",
-    organizer: "Innovation Circuit Sports Club",
+    title: "Innovation Circuit & Sports Club",
+    subtitle: "Treasure Hunt, Sports and Recreational Activities",
+    organizer: "Innovation Circuit and Sports Club",
     description:
-      "Join the sports club for active, playful activities and a campus treasure hunt.",
+      "Join the Treasure Hunt hosted by Innovation Circuit, and take part in fun, active sports activities led by the Sports Club.",
     icon: "hunt",
   },
   {

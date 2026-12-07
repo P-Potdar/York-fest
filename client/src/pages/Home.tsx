@@ -202,6 +202,7 @@ export default function Home() {
   const { reducedMotion: reduceMotion } = useChristmasExperience();
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [lit, setLit] = useState(false);
+  const [treeInvitationOpen, setTreeInvitationOpen] = useState(false);
 
   useEffect(() => {
     document.title = "Christmas Week 2026 | University of York Mumbai Campus";
@@ -223,6 +224,15 @@ export default function Home() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedPhoto]);
+
+  useEffect(() => {
+    if (!treeInvitationOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setTreeInvitationOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [treeInvitationOpen]);
 
   const motionInitial = reduceMotion ? false : { opacity: 0, y: 22 };
   const motionReveal = reduceMotion ? {} : { opacity: 1, y: 0 };
@@ -250,10 +260,22 @@ export default function Home() {
               <Countdown />
             </motion.div>
             <motion.div className="hero-tree" initial={motionInitial} animate={motionReveal} transition={{ ...motionTransition, delay: reduceMotion ? 0 : 0.15 }}>
-              <button type="button" className={`tree-button${lit ? " is-lit" : ""}`} aria-pressed={lit} aria-label={lit ? "Dim the tree lights" : "Light up the tree"} onClick={() => setLit((v) => !v)} data-bell>
+              <button type="button" className={`tree-button${lit ? " is-lit" : ""}`} aria-pressed={lit} aria-expanded={treeInvitationOpen} aria-controls="tree-invitation" aria-label="Open the Christmas tree decoration invitation" onClick={() => { setLit(true); setTreeInvitationOpen(true); }} data-bell>
                 {reduceMotion ? <ChristmasTree /> : <Suspense fallback={<ChristmasTree />}><ThreeChristmasScene lit={lit} reducedMotion={reduceMotion} /></Suspense>}
               </button>
               <span className="tree-hint" aria-hidden="true">Tap the tree</span>
+              <AnimatePresence>
+                {treeInvitationOpen && (
+                  <motion.aside id="tree-invitation" className="tree-invitation" role="dialog" aria-labelledby="tree-invitation-title" initial={reduceMotion ? false : { opacity: 0, y: 12, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? undefined : { opacity: 0, y: 8, scale: .96 }}>
+                    <button type="button" className="tree-invitation-close" onClick={() => setTreeInvitationOpen(false)} aria-label="Close Christmas tree invitation"><X size={17} aria-hidden="true" /></button>
+                    <span className="tree-invitation-kicker"><Sparkles size={14} aria-hidden="true" /> A festive invitation</span>
+                    <h2 id="tree-invitation-title">Want to decorate this Christmas tree?</h2>
+                    <p>Join us on campus on <strong>7 December</strong> and help make the season sparkle.</p>
+                    <div className="tree-invitation-meta"><CalendarDays size={16} aria-hidden="true" /><span><strong>7 December 2026</strong><small>Timing: To be confirmed</small></span></div>
+                    <a className="button button--gold" href="#schedule" onClick={() => setTreeInvitationOpen(false)}>See the full schedule <ArrowRight size={15} aria-hidden="true" /></a>
+                  </motion.aside>
+                )}
+              </AnimatePresence>
             </motion.div>
           </div>
           <svg className="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 Q240 20 520 80 T1040 70 T1440 60 V160 H0Z" fill="#0a2a1f" /><path d="M0 120 Q300 70 640 115 T1440 100 V160 H0Z" fill="#071d15" /></svg>
