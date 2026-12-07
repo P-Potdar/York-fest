@@ -10,6 +10,7 @@ type ThreeChristmasSceneProps = {
 type SceneHandles = {
   bulbs: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>[];
   lights: THREE.PointLight[];
+  decorationGroup?: THREE.Group;
   star?: THREE.Mesh;
 };
 
@@ -23,6 +24,11 @@ function makeTree(scene: THREE.Scene, handles: SceneHandles) {
   const tree = new THREE.Group();
   tree.position.y = -1.6;
   scene.add(tree);
+  const decorations = new THREE.Group();
+  decorations.name = "click-to-decorate";
+  decorations.scale.setScalar(0.001);
+  tree.add(decorations);
+  handles.decorationGroup = decorations;
 
   const branchMaterial = new THREE.MeshStandardMaterial({
     color: "#0f5639",
@@ -72,7 +78,17 @@ function makeTree(scene: THREE.Scene, handles: SceneHandles) {
     new THREE.BufferGeometry().setFromPoints(garlandPoints),
     new THREE.LineBasicMaterial({ color: "#ebcf88", transparent: true, opacity: 0.82 }),
   );
-  tree.add(garland);
+  decorations.add(garland);
+
+  for (let ringIndex = 0; ringIndex < 3; ringIndex += 1) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.85 - ringIndex * 0.48, 0.025, 8, 64),
+      new THREE.MeshStandardMaterial({ color: ringIndex % 2 ? "#b3202f" : "#e8c878", emissive: ringIndex % 2 ? "#3b0710" : "#6e4b0b", emissiveIntensity: 0.7, metalness: 0.6, roughness: 0.3 }),
+    );
+    ring.position.y = -0.9 + ringIndex * 1.1;
+    ring.rotation.x = Math.PI / 2;
+    decorations.add(ring);
+  }
 
   ORNAMENTS.forEach(([x, y, z, color], index) => {
     const ornament = new THREE.Mesh(
@@ -81,7 +97,18 @@ function makeTree(scene: THREE.Scene, handles: SceneHandles) {
     );
     ornament.position.set(x, y, z);
     ornament.position.y += 0.25;
-    tree.add(ornament);
+    decorations.add(ornament);
+  });
+
+  const presentColors = ["#b3202f", "#d6b866", "#255f47"];
+  presentColors.forEach((color, index) => {
+    const present = new THREE.Group();
+    present.position.set(-0.95 + index * 0.9, -2.75 + (index % 2) * 0.12, 0.45);
+    present.rotation.y = index * 0.35 - 0.3;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.5 + (index % 2) * 0.12, 0.58), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.12, metalness: 0.18, roughness: 0.45 }));
+    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.54 + (index % 2) * 0.12, 0.61), new THREE.MeshStandardMaterial({ color: "#f5eed6", emissive: "#6f5d30", emissiveIntensity: 0.25, metalness: 0.35, roughness: 0.3 }));
+    present.add(box, ribbon);
+    decorations.add(present);
   });
 
   const bulbColors = ["#f8df91", "#f6f0d5", "#d94354"];
@@ -118,7 +145,7 @@ function makeTree(scene: THREE.Scene, handles: SceneHandles) {
   );
   star.position.set(0, 3.55, 0);
   star.rotation.x = -Math.PI / 2;
-  tree.add(star);
+  decorations.add(star);
   handles.star = star;
 
   return tree;
@@ -236,6 +263,7 @@ export default function ThreeChristmasScene({ lit, reducedMotion }: ThreeChristm
       gsap.killTweensOf(camera.position);
       gsap.killTweensOf(tree.rotation);
       gsap.killTweensOf(tree.position);
+      if (handles.decorationGroup) gsap.killTweensOf(handles.decorationGroup.scale);
       if (handles.star) gsap.killTweensOf(handles.star.rotation);
       gsap.killTweensOf(snow.rotation);
       observer.disconnect();
@@ -253,13 +281,26 @@ export default function ThreeChristmasScene({ lit, reducedMotion }: ThreeChristm
   }, [reducedMotion]);
 
   useEffect(() => {
+    const decorations = handlesRef.current.decorationGroup;
+    if (decorations) {
+      gsap.killTweensOf(decorations.scale);
+      if (lit && !reducedMotion) {
+        decorations.scale.setScalar(0.001);
+        gsap.to(decorations.scale, { x: 1, y: 1, z: 1, duration: 1.35, ease: "elastic.out(1, 0.55)" });
+      } else {
+        decorations.scale.setScalar(lit ? 1 : 0.001);
+      }
+    }
     handlesRef.current.bulbs.forEach((bulb) => {
-      bulb.material.emissiveIntensity = lit ? 2.4 : 0.65;
+      bulb.material.emissiveIntensity = lit ? 4.2 : 0.65;
     });
     handlesRef.current.lights.forEach((light) => {
-      light.intensity = lit ? 4.6 : 1.4;
+      light.intensity = lit ? 7.5 : 1.4;
     });
-  }, [lit]);
+    if (handlesRef.current.star && lit && !reducedMotion) {
+      gsap.fromTo(handlesRef.current.star.rotation, { z: -0.5 }, { z: Math.PI * 2.5, duration: 1.5, ease: "back.out(1.6)" });
+    }
+  }, [lit, reducedMotion]);
 
   return <div ref={mountRef} className={`three-tree-scene${lit ? " is-lit" : ""}`} role="img" aria-label="An illuminated 3D Christmas tree with ornaments, falling snow and warm festive lights" />;
 }

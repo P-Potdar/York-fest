@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
@@ -200,6 +200,9 @@ function GiftTraditionCard() {
 
 export default function Home() {
   const { reducedMotion: reduceMotion } = useChristmasExperience();
+  const { scrollY } = useScroll();
+  const treeParallax = useSpring(useTransform(scrollY, [0, 700], [0, -48]), { stiffness: 80, damping: 22 });
+  const treeTilt = useTransform(scrollY, [0, 700], [0, -2.5]);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [lit, setLit] = useState(false);
   const [treeInvitationOpen, setTreeInvitationOpen] = useState(false);
@@ -259,7 +262,7 @@ export default function Home() {
               </div>
               <Countdown />
             </motion.div>
-            <motion.div className="hero-tree" initial={motionInitial} animate={motionReveal} transition={{ ...motionTransition, delay: reduceMotion ? 0 : 0.15 }}>
+            <motion.div className="hero-tree" style={reduceMotion ? undefined : { y: treeParallax, rotate: treeTilt }} initial={motionInitial} animate={motionReveal} transition={{ ...motionTransition, delay: reduceMotion ? 0 : 0.15 }}>
               <button type="button" className={`tree-button${lit ? " is-lit" : ""}`} aria-pressed={lit} aria-expanded={treeInvitationOpen} aria-controls="tree-invitation" aria-label="Open the Christmas tree decoration invitation" onClick={() => { setLit(true); setTreeInvitationOpen(true); }} data-bell>
                 {reduceMotion ? <ChristmasTree /> : <Suspense fallback={<ChristmasTree />}><ThreeChristmasScene lit={lit} reducedMotion={reduceMotion} /></Suspense>}
               </button>
